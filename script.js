@@ -1,6 +1,6 @@
 /**
  * REKISHII LUCY (REKIS) - PORTFOLIO INTERACTIVITY
- * Warm Theme Toggle, ID/EN Bilingual Switch, Vertical Scrollspy, Project Filter, & Certificate Lightbox
+ * Warm Theme Toggle, ID/EN Bilingual Switch, Scrollspy, Project Filter, Scroll Reveal, & Certificate Lightbox
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -15,6 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
       "nav.stack": "Stack",
       "nav.stackFull": "Tech Stack",
 
+      "hero.status": "Terbuka untuk Magang · Bekasi / Remote",
       "hero.role": "Informatics · Backend & Fullstack",
       "hero.bio": "Mahasiswa Informatika President University (Jababeka Scholarship Rank 3), alumnus RPL SMK Telekomunikasi Telesandi. Membangun layanan backend dengan Go, Laravel, dan basis data relasional.",
 
@@ -41,10 +42,12 @@ document.addEventListener('DOMContentLoaded', () => {
       "cert.openPdf": "PDF Asli",
 
       "edu.presunivDate": "2026 – Kini",
-      "edu.presunivSub": "S1 Informatics (Sarjana Komputer) · Jababeka Scholarship Rank 3 · Cikarang",
-      "edu.telesandiSub": "Rekayasa Perangkat Lunak (RPL) · Syntax (Jul 2024) · Bekasi",
-      "edu.langLabel": "Bahasa:",
-      "edu.langList": "Indonesia (Native) · English (Fluent) · Mandarin & Japanese (Beginner)"
+      "edu.presunivSub": "S1 Informatics (Sarjana Komputer) · Cikarang",
+      "edu.telesandiSub": "Rekayasa Perangkat Lunak (RPL) · Bekasi",
+      "edu.langLabel": "Bahasa",
+      "edu.langId": "Indonesia · Native",
+      "edu.langEn": "English · Fluent",
+      "edu.langOther": "Mandarin & Japanese · Beginner"
     },
 
     en: {
@@ -56,6 +59,7 @@ document.addEventListener('DOMContentLoaded', () => {
       "nav.stack": "Stack",
       "nav.stackFull": "Tech Stack",
 
+      "hero.status": "Open for Internships · Bekasi / Remote",
       "hero.role": "Informatics · Backend & Fullstack",
       "hero.bio": "Informatics student at President University (Jababeka Scholarship Rank 3), Software Engineering graduate from SMK Telekomunikasi Telesandi. Building backend services with Go, Laravel, and relational databases.",
 
@@ -82,10 +86,12 @@ document.addEventListener('DOMContentLoaded', () => {
       "cert.openPdf": "Original PDF",
 
       "edu.presunivDate": "2026 – Present",
-      "edu.presunivSub": "B.Sc. Informatics · Jababeka Scholarship Rank 3 · Cikarang",
-      "edu.telesandiSub": "Software Engineering (RPL) · Syntax (Jul 2024) · Bekasi",
-      "edu.langLabel": "Languages:",
-      "edu.langList": "Indonesian (Native) · English (Fluent) · Mandarin & Japanese (Beginner)"
+      "edu.presunivSub": "B.Sc. Informatics · Cikarang",
+      "edu.telesandiSub": "Software Engineering (RPL) · Bekasi",
+      "edu.langLabel": "Languages",
+      "edu.langId": "Indonesian · Native",
+      "edu.langEn": "English · Fluent",
+      "edu.langOther": "Mandarin & Japanese · Beginner"
     }
   };
 
@@ -176,9 +182,32 @@ document.addEventListener('DOMContentLoaded', () => {
     sections.forEach((sec) => navObserver.observe(sec));
   }
 
-  // ================= 5. PROJECT CATEGORY FILTERING =================
+  // ================= 5. PROGRESSIVE SCROLL REVEAL =================
+  const revealElements = document.querySelectorAll('.reveal');
+
+  if ('IntersectionObserver' in window && revealElements.length) {
+    htmlRoot.classList.add('js-reveal');
+
+    const revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('revealed');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
+    );
+
+    revealElements.forEach((el) => revealObserver.observe(el));
+  } else {
+    revealElements.forEach((el) => el.classList.add('revealed'));
+  }
+
+  // ================= 6. PROJECT CATEGORY FILTERING =================
   const filterBtns = document.querySelectorAll('.filter-btn');
-  const projectItems = document.querySelectorAll('#projects .project-item[data-category]');
+  const projectCards = document.querySelectorAll('#projects .project-card[data-category]');
 
   filterBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -192,15 +221,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const filterValue = btn.getAttribute('data-filter');
 
-      projectItems.forEach((item) => {
-        const categories = (item.getAttribute('data-category') || '').split(/\s+/);
+      projectCards.forEach((card) => {
+        const categories = (card.getAttribute('data-category') || '').split(/\s+/);
         const matches = filterValue === 'all' || categories.includes(filterValue);
-        item.classList.toggle('hide', !matches);
+        card.classList.toggle('hide', !matches);
+        if (matches) {
+          card.classList.add('revealed');
+        }
       });
     });
   });
 
-  // ================= 6. NATIVE <DIALOG> CERTIFICATE IMAGE LIGHTBOX =================
+  // ================= 7. NATIVE <DIALOG> CERTIFICATE IMAGE LIGHTBOX =================
   const certDialog = document.getElementById('cert-dialog');
   const certDialogTitle = document.getElementById('cert-dialog-title');
   const certDialogMeta = document.getElementById('cert-dialog-meta');
@@ -249,7 +281,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // ================= 7. TOAST & COPY ACTIONS =================
+  // ================= 8. TOAST & COPY ACTIONS =================
   const toast = document.getElementById('toast');
   const toastMessage = document.getElementById('toast-message');
   let toastTimer;
@@ -279,7 +311,7 @@ document.addEventListener('DOMContentLoaded', () => {
   setupCopyButton('copy-email-btn', 'rekishiilucy658@gmail.com');
   setupCopyButton('copy-discord-btn', 'ggorekis');
 
-  // ================= 8. CV AVAILABILITY CHECK =================
+  // ================= 9. CV AVAILABILITY CHECK =================
   const downloadCvBtn = document.getElementById('download-cv-btn');
   if (downloadCvBtn) {
     downloadCvBtn.addEventListener('click', (e) => {
@@ -295,6 +327,14 @@ document.addEventListener('DOMContentLoaded', () => {
           }
         })
         .catch(() => {});
+    });
+  }
+
+  // ================= 10. BACK TO TOP =================
+  const backToTopBtn = document.getElementById('back-to-top');
+  if (backToTopBtn) {
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   }
 });

@@ -30,9 +30,9 @@
 <body>
   <a href="#content" class="skip-link" data-i18n="nav.skip">Lewati ke konten</a>
 
-  <!-- ================= STICKY TOP BAR ================= -->
-  <header class="topbar">
-    <div class="container topbar__inner">
+  <!-- ================= FLOATING PILL NAVIGATION ================= -->
+  <header class="topbar-wrap">
+    <div class="topbar">
       <a href="#top" class="topbar__brand font-mono">rekis.dev</a>
 
       <nav class="topbar__nav" aria-label="Navigasi utama">
@@ -63,14 +63,18 @@
     </div>
   </header>
 
-  <!-- ================= VERTICAL SINGLE-COLUMN CONTENT ================= -->
+  <!-- ================= VERTICAL FLUID CONTENT ================= -->
   <main id="content" class="container page" tabindex="-1">
 
     <!-- 0. INTRO -->
     <section class="intro" id="top">
       <div class="intro__head">
-        <img src="assets/images/profile.jpg" alt="Potret Rekishii Lucy" class="intro__photo" width="76" height="76" fetchpriority="high" />
-        <div>
+        <img src="assets/images/profile.jpg" alt="Potret Rekishii Lucy" class="intro__photo" width="104" height="104" fetchpriority="high" />
+        <div class="intro__identity">
+          <span class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span data-i18n="hero.status">Terbuka untuk Magang · Bekasi / Remote</span>
+          </span>
           <h1 class="intro__name">Rekishii Lucy</h1>
           <p class="intro__role font-mono" data-i18n="hero.role">Informatics &middot; Backend &amp; Fullstack</p>
         </div>
@@ -86,7 +90,7 @@
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
             <span data-i18n="action.cv">Unduh Resume</span>
           </a>
-          <a href="assets/docs/Print%20Resume%20rekis.pdf" target="_blank" rel="noopener noreferrer" class="btn btn--outline">
+          <a href="assets/docs/Print%20Resume%20rekis.pdf" target="_blank" rel="noopener noreferrer" class="btn btn--soft">
             <span data-i18n="action.viewPdf">Lihat PDF</span>
             <span aria-hidden="true">&nearr;</span>
           </a>
@@ -124,13 +128,15 @@
     <section class="section" id="experience">
       <h2 class="section__title" data-i18n="nav.experience">Pengalaman</h2>
 
-      <article class="block-item">
-        <div class="block-item__head">
-          <h3 class="block-item__title">IT Intern &middot; PT. Waindo Specterra</h3>
-          <span class="meta-date font-mono" data-i18n="exp.period">Ags – Okt 2025</span>
+      <article class="surface-card reveal">
+        <div class="card-head">
+          <div>
+            <h3 class="card-title">IT Intern &middot; PT. Waindo Specterra</h3>
+            <p class="card-sub font-mono" data-i18n="exp.loc">Pasar Minggu, Jakarta Selatan</p>
+          </div>
+          <span class="pill-badge font-mono" data-i18n="exp.period">Ags – Okt 2025</span>
         </div>
-        <p class="block-item__sub font-mono" data-i18n="exp.loc">Pasar Minggu, Jakarta Selatan</p>
-        <p class="block-item__desc" data-i18n="exp.desc">
+        <p class="card-desc" data-i18n="exp.desc">
           Mengembangkan ulang situs company profile dan berkolaborasi pada aplikasi mobile ticketing. Membantu pengujian perangkat lunak, dokumentasi teknis, penyusunan panduan pengguna, serta tutorial aplikasi bersama pemangku kepentingan pemerintah.
         </p>
         <ul class="tag-list" role="list">
@@ -157,18 +163,21 @@
         </div>
       </div>
 
-      <div class="project-list">
-        <article class="project-item" data-category="fullstack backend">
-          <div class="block-item__head">
-            <h3 class="block-item__title">
+      <div class="project-grid">
+        <article class="project-card project-card--featured reveal" data-category="fullstack backend">
+          <div class="card-head">
+            <h3 class="card-title">
               <a href="https://github.com/rekis-0103/compro-dan-jurnal" target="_blank" rel="noopener noreferrer" class="project-link">
                 <span>compro-dan-jurnal</span>
                 <span class="link-arrow" aria-hidden="true">&nearr;</span>
               </a>
             </h3>
-            <span class="meta-date font-mono">2025–2026</span>
+            <div class="card-pills">
+              <span class="pill-badge pill-badge--accent font-mono">PKL &amp; UKOM</span>
+              <span class="pill-badge font-mono">2025–2026</span>
+            </div>
           </div>
-          <p class="block-item__desc" data-i18n="proj.compro">
+          <p class="card-desc" data-i18n="proj.compro">
             Situs company profile dengan sistem e-recruitment terpadu untuk PKL, jurnal, dan UKOM mencakup manajemen konten, lowongan kerja, unggah CV, serta pelacakan seleksi.
           </p>
           <ul class="tag-list" role="list">
@@ -178,17 +187,17 @@
           </ul>
         </article>
 
-        <article class="project-item" data-category="backend">
-          <div class="block-item__head">
-            <h3 class="block-item__title">
+        <article class="project-card reveal" data-category="backend">
+          <div class="card-head">
+            <h3 class="card-title">
               <a href="https://github.com/rekis-0103/MyPanel-V2" target="_blank" rel="noopener noreferrer" class="project-link">
                 <span>MyPanel-V2</span>
                 <span class="link-arrow" aria-hidden="true">&nearr;</span>
               </a>
             </h3>
-            <span class="meta-date font-mono">2026</span>
+            <span class="pill-badge font-mono">2026</span>
           </div>
-          <p class="block-item__desc" data-i18n="proj.mypanel">
+          <p class="card-desc" data-i18n="proj.mypanel">
             Panel manajemen VPS Linux berbasis daemon Go dan React/TypeScript untuk monitoring CPU/RAM realtime, file manager, serta orkestrasi container.
           </p>
           <ul class="tag-list" role="list">
@@ -200,17 +209,17 @@
           </ul>
         </article>
 
-        <article class="project-item" data-category="fullstack">
-          <div class="block-item__head">
-            <h3 class="block-item__title">
+        <article class="project-card reveal" data-category="fullstack">
+          <div class="card-head">
+            <h3 class="card-title">
               <a href="https://github.com/rekis-0103/AskHub" target="_blank" rel="noopener noreferrer" class="project-link">
                 <span>AskHub</span>
                 <span class="link-arrow" aria-hidden="true">&nearr;</span>
               </a>
             </h3>
-            <span class="meta-date font-mono">2026</span>
+            <span class="pill-badge font-mono">2026</span>
           </div>
-          <p class="block-item__desc" data-i18n="proj.askhub">
+          <p class="card-desc" data-i18n="proj.askhub">
             Platform tanya jawab komunitas berbasis Laravel 12 dengan autentikasi aman, taksonomi tag relasional, dan voting jawaban terbaik.
           </p>
           <ul class="tag-list" role="list">
@@ -221,17 +230,17 @@
           </ul>
         </article>
 
-        <article class="project-item" data-category="ai">
-          <div class="block-item__head">
-            <h3 class="block-item__title">
+        <article class="project-card reveal" data-category="ai">
+          <div class="card-head">
+            <h3 class="card-title">
               <a href="https://github.com/rekis-0103/Axonote" target="_blank" rel="noopener noreferrer" class="project-link">
                 <span>Axonote</span>
                 <span class="link-arrow" aria-hidden="true">&nearr;</span>
               </a>
             </h3>
-            <span class="meta-date font-mono">2026</span>
+            <span class="pill-badge font-mono">2026</span>
           </div>
-          <p class="block-item__desc" data-i18n="proj.axonote">
+          <p class="card-desc" data-i18n="proj.axonote">
             Generator ringkasan dokumen akademik dan kuis otomatis berbasis Natural Language Processing.
           </p>
           <ul class="tag-list" role="list">
@@ -242,17 +251,17 @@
           </ul>
         </article>
 
-        <article class="project-item" data-category="fullstack">
-          <div class="block-item__head">
-            <h3 class="block-item__title">
+        <article class="project-card reveal" data-category="fullstack">
+          <div class="card-head">
+            <h3 class="card-title">
               <a href="https://github.com/rekis-0103/E-commerce-web" target="_blank" rel="noopener noreferrer" class="project-link">
                 <span>E-commerce-web</span>
                 <span class="link-arrow" aria-hidden="true">&nearr;</span>
               </a>
             </h3>
-            <span class="meta-date font-mono">2026</span>
+            <span class="pill-badge font-mono">2026</span>
           </div>
-          <p class="block-item__desc" data-i18n="proj.ecommerce">
+          <p class="card-desc" data-i18n="proj.ecommerce">
             Web e-commerce dengan arsitektur decoupled memadukan storefront React.js dan REST API Golang.
           </p>
           <ul class="tag-list" role="list">
@@ -263,17 +272,17 @@
           </ul>
         </article>
 
-        <article class="project-item" data-category="fullstack">
-          <div class="block-item__head">
-            <h3 class="block-item__title">
+        <article class="project-card reveal" data-category="fullstack">
+          <div class="card-head">
+            <h3 class="card-title">
               <a href="https://github.com/AruYQ/UniDemic" target="_blank" rel="noopener noreferrer" class="project-link">
                 <span>UniDemic</span>
                 <span class="link-arrow" aria-hidden="true">&nearr;</span>
               </a>
             </h3>
-            <span class="meta-date font-mono">2026</span>
+            <span class="pill-badge font-mono">2026</span>
           </div>
-          <p class="block-item__desc" data-i18n="proj.unidemic">
+          <p class="card-desc" data-i18n="proj.unidemic">
             Platform open-source produktivitas akademik mahasiswa untuk manajemen jadwal kuliah, arsip berkas studi, dan tugas.
           </p>
           <ul class="tag-list" role="list">
@@ -283,17 +292,17 @@
           </ul>
         </article>
 
-        <article class="project-item" data-category="mobile">
-          <div class="block-item__head">
-            <h3 class="block-item__title">
+        <article class="project-card reveal" data-category="mobile">
+          <div class="card-head">
+            <h3 class="card-title">
               <a href="https://github.com/rekis-0103/ticketing-mobile" target="_blank" rel="noopener noreferrer" class="project-link">
                 <span>Ticketing Mobile</span>
                 <span class="link-arrow" aria-hidden="true">&nearr;</span>
               </a>
             </h3>
-            <span class="meta-date font-mono">2025</span>
+            <span class="pill-badge font-mono">2025</span>
           </div>
-          <p class="block-item__desc" data-i18n="proj.ticketing">
+          <p class="card-desc" data-i18n="proj.ticketing">
             Aplikasi mobile reservasi tiket acara berbasis Flutter &amp; Dart dengan pemilihan kursi dinamis dan validasi barcode.
           </p>
           <ul class="tag-list" role="list">
@@ -305,12 +314,12 @@
       </div>
     </section>
 
-    <!-- 3. CERTIFICATES (VERTICAL IMAGE GALLERY) -->
+    <!-- 3. CERTIFICATES (FRAMED VERTICAL GALLERY) -->
     <section class="section" id="certificates">
       <h2 class="section__title" data-i18n="nav.certificates">Sertifikat</h2>
 
       <div class="cert-list">
-        <figure class="cert-card">
+        <figure class="cert-card reveal">
           <button
             type="button"
             class="cert-card__preview"
@@ -325,11 +334,11 @@
           </button>
 
           <figcaption class="cert-card__caption">
-            <div class="block-item__head">
-              <h3 class="block-item__title">Basic Cyber Security untuk Pelajar Sekolah Menengah</h3>
-              <span class="meta-date font-mono">Nov 2025 &middot; 8 JP</span>
+            <div class="card-head">
+              <h3 class="card-title">Basic Cyber Security untuk Pelajar Sekolah Menengah</h3>
+              <span class="pill-badge font-mono">Nov 2025 &middot; 8 JP</span>
             </div>
-            <p class="block-item__sub" data-i18n="cert.c1Issuer">BPT Komdigi &middot; Digital Talent Scholarship (Thematic Academy)</p>
+            <p class="card-sub" data-i18n="cert.c1Issuer">BPT Komdigi &middot; Digital Talent Scholarship (Thematic Academy)</p>
             <div class="cert-card__foot">
               <span class="cert-card__id font-mono">ID: 19411581860-2/TA/BLSDM.Komdigi/2025</span>
               <a href="assets/docs/Sertifikat_REKISHII%20LUCY_Basic%20Cyber%20Security%20untuk%20Pelajar%20Sekolah%20Menengah.pdf" target="_blank" rel="noopener noreferrer" class="cert-pdf-link font-mono">
@@ -340,7 +349,7 @@
           </figcaption>
         </figure>
 
-        <figure class="cert-card">
+        <figure class="cert-card reveal">
           <button
             type="button"
             class="cert-card__preview"
@@ -355,11 +364,11 @@
           </button>
 
           <figcaption class="cert-card__caption">
-            <div class="block-item__head">
-              <h3 class="block-item__title">Workshop Penerapan Teknologi dan Statistik Dalam Berolahraga 2024</h3>
-              <span class="meta-date font-mono">Nov 2024 &middot; 12 JP</span>
+            <div class="card-head">
+              <h3 class="card-title">Workshop Penerapan Teknologi dan Statistik Dalam Berolahraga 2024</h3>
+              <span class="pill-badge font-mono">Nov 2024 &middot; 12 JP</span>
             </div>
-            <p class="block-item__sub" data-i18n="cert.c2Issuer">Dinas Kebudayaan, Pemuda dan Olahraga Kabupaten Bekasi</p>
+            <p class="card-sub" data-i18n="cert.c2Issuer">Dinas Kebudayaan, Pemuda dan Olahraga Kabupaten Bekasi</p>
             <div class="cert-card__foot">
               <span class="cert-card__id font-mono">ID: HM.07/6415/Disbudpora.6/2024</span>
               <a href="assets/docs/CamScanner%2011-13-2026%2023.24.pdf" target="_blank" rel="noopener noreferrer" class="cert-pdf-link font-mono">
@@ -376,45 +385,47 @@
     <section class="section" id="education">
       <h2 class="section__title" data-i18n="nav.education">Pendidikan</h2>
 
-      <div class="edu-list">
-        <article class="edu-item">
-          <div class="edu-logo">
-            <img src="assets/images/logo-presuniv.png" alt="Logo President University" width="44" height="44" loading="lazy" />
-          </div>
-          <div class="edu-item__body">
-            <div class="block-item__head">
-              <h3 class="block-item__title">President University</h3>
-              <span class="meta-date font-mono" data-i18n="edu.presunivDate">2026 – Kini</span>
+      <div class="edu-grid">
+        <article class="surface-card edu-card reveal">
+          <div class="edu-card__top">
+            <div class="edu-logo">
+              <img src="assets/images/logo-presuniv.png" alt="Logo President University" width="52" height="52" loading="lazy" />
             </div>
-            <p class="block-item__sub" data-i18n="edu.presunivSub">S1 Informatics (Sarjana Komputer) &middot; Jababeka Scholarship Rank 3 &middot; Cikarang</p>
+            <span class="pill-badge font-mono" data-i18n="edu.presunivDate">2026 – Kini</span>
           </div>
+          <h3 class="card-title">President University</h3>
+          <p class="card-sub" data-i18n="edu.presunivSub">S1 Informatics (Sarjana Komputer) &middot; Cikarang</p>
+          <span class="pill-badge pill-badge--accent font-mono edu-pill">Jababeka Scholarship Rank 3</span>
         </article>
 
-        <article class="edu-item">
-          <div class="edu-logo">
-            <img src="assets/images/logo-telesandi.png" alt="Logo SMK Telekomunikasi Telesandi Bekasi" width="44" height="44" loading="lazy" />
-          </div>
-          <div class="edu-item__body">
-            <div class="block-item__head">
-              <h3 class="block-item__title">SMK Telekomunikasi Telesandi Bekasi</h3>
-              <span class="meta-date font-mono">2023 – 2026</span>
+        <article class="surface-card edu-card reveal">
+          <div class="edu-card__top">
+            <div class="edu-logo">
+              <img src="assets/images/logo-telesandi.png" alt="Logo SMK Telekomunikasi Telesandi Bekasi" width="52" height="52" loading="lazy" />
             </div>
-            <p class="block-item__sub" data-i18n="edu.telesandiSub">Rekayasa Perangkat Lunak (RPL) &middot; Syntax (Jul 2024) &middot; Bekasi</p>
+            <span class="pill-badge font-mono">2023 – 2026</span>
           </div>
+          <h3 class="card-title">SMK Telekomunikasi Telesandi Bekasi</h3>
+          <p class="card-sub" data-i18n="edu.telesandiSub">Rekayasa Perangkat Lunak (RPL) &middot; Bekasi</p>
+          <span class="pill-badge font-mono edu-pill">Syntax &middot; Jul 2024</span>
         </article>
       </div>
 
-      <p class="lang-line">
-        <span class="lang-line__label font-mono" data-i18n="edu.langLabel">Bahasa:</span>
-        <span data-i18n="edu.langList">Indonesia (Native) &middot; English (Fluent) &middot; Mandarin &amp; Japanese (Beginner)</span>
-      </p>
+      <div class="lang-strip reveal">
+        <span class="lang-strip__label font-mono" data-i18n="edu.langLabel">Bahasa</span>
+        <ul class="lang-pills" role="list">
+          <li class="lang-pill" data-i18n="edu.langId">Indonesia &middot; Native</li>
+          <li class="lang-pill" data-i18n="edu.langEn">English &middot; Fluent</li>
+          <li class="lang-pill" data-i18n="edu.langOther">Mandarin &amp; Japanese &middot; Beginner</li>
+        </ul>
+      </div>
     </section>
 
     <!-- 5. TECH STACK -->
     <section class="section" id="stack">
       <h2 class="section__title" data-i18n="nav.stackFull">Tech Stack</h2>
 
-      <div class="stack-list">
+      <div class="surface-card stack-panel reveal">
         <div class="stack-group">
           <h3 class="stack-group__label font-mono">Backend &amp; DB</h3>
           <ul class="stack-chips" role="list">
@@ -511,8 +522,13 @@
 
     <!-- FOOTER -->
     <footer class="site-footer">
-      <span class="font-mono">Rekishii Lucy &middot; Kab. Bekasi, Indonesia</span>
-      <a href="mailto:rekishiilucy658@gmail.com" class="site-footer__mail font-mono">rekishiilucy658@gmail.com</a>
+      <div class="site-footer__info">
+        <span class="font-mono">Rekishii Lucy &middot; Kab. Bekasi, Indonesia</span>
+        <a href="mailto:rekishiilucy658@gmail.com" class="site-footer__mail font-mono">rekishiilucy658@gmail.com</a>
+      </div>
+      <button type="button" class="back-top-btn" id="back-to-top" aria-label="Kembali ke atas" title="Ke atas">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+      </button>
     </footer>
   </main>
 
