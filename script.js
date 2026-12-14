@@ -37,6 +37,7 @@ document.addEventListener('DOMContentLoaded', () => {
       "proj.ticketing": "Aplikasi mobile reservasi tiket acara berbasis Flutter & Dart dengan pemilihan kursi dinamis dan validasi barcode.",
 
       "cert.zoom": "Perbesar",
+      "cert.c3Issuer": "PUSSIBERAD TNI AD & CODEPOLITAN · Peserta",
       "cert.c1Issuer": "BPT Komdigi · Digital Talent Scholarship (Thematic Academy)",
       "cert.c2Issuer": "Dinas Kebudayaan, Pemuda dan Olahraga Kabupaten Bekasi",
       "cert.openPdf": "PDF Asli",
@@ -81,6 +82,7 @@ document.addEventListener('DOMContentLoaded', () => {
       "proj.ticketing": "Mobile event ticketing application built with Flutter & Dart featuring dynamic seat selection and barcode validation.",
 
       "cert.zoom": "Zoom",
+      "cert.c3Issuer": "PUSSIBERAD TNI AD & CODEPOLITAN · Participant",
       "cert.c1Issuer": "BPT Komdigi · Digital Talent Scholarship (Thematic Academy)",
       "cert.c2Issuer": "Department of Culture, Youth and Sports of Bekasi Regency",
       "cert.openPdf": "Original PDF",
